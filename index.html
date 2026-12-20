@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  NEWSBEE - MAIN PAGE (index.html)
+  File path: NewsBee/index.html
+  This file only contains the page "skeleton" (header, sidebar
+  and an empty area called #view).
+  All pages (Home, News, Explore ...) are drawn inside #view
+  by script.js. Styling is in style.css.
+
+  ICONS: every <span data-icon="name"> below is filled with a
+  Lucide icon by script.js (see the ICONS section there).
+  To change an icon, just change the name, e.g. data-icon="house".
+  ============================================================
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsBee - Read the News That Matters</title>
+
+  <!-- FONTS START: Inter (interface) + Merriweather (headlines).
+       If you are offline the browser uses Georgia / system fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- FONTS END -->
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- ======================================== -->
+  <!-- HEADER SECTION START                     -->
+  <!-- Menu button, logo, search bar, theme     -->
+  <!-- button, notification bell, profile icon. -->
+  <!-- ======================================== -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Toggle menu"><span data-icon="menu"></span></button>
+
+    <a class="brand" href="#home" aria-label="NewsBee Home">
+      <img src="images/logo.png.png" alt="" class="brand-logo" data-fallback="">
+      <span class="brand-text">News<b>Bee</b></span>
+    </a>
+
+    <!-- SEARCH BAR START (works with script.js -> SEARCH SECTION) -->
+    <form id="searchForm" class="search" autocomplete="off">
+      <span class="search-icon" data-icon="search"></span>
+      <input id="searchInput" type="text" placeholder="Search news..." data-i18n-placeholder="search_placeholder">
+      <button id="clearSearch" type="button" class="search-clear hidden" aria-label="Clear search"><span data-icon="x"></span></button>
+      <button type="submit" class="search-btn" aria-label="Search"><span data-icon="search"></span></button>
+    </form>
+    <!-- SEARCH BAR END -->
+
+    <div class="top-actions">
+      <!-- script.js puts the moon / sun icon here -->
+      <button id="themeBtn" class="icon-btn" aria-label="Switch dark / light mode"></button>
+      <a id="bellBtn" class="icon-btn bell" href="#notifications" aria-label="Notifications">
+        <span data-icon="bell"></span><span id="bellBadge" class="badge hidden">0</span>
+      </a>
+      <a href="#profile" class="avatar-link" aria-label="Profile">
+        <img id="headerAvatar" class="avatar-sm" src="images/profile.png" alt="Profile">
+      </a>
+    </div>
+  </header>
+  <!-- HEADER SECTION END -->
+
+  <!-- ======================================== -->
+  <!-- SIDEBAR SECTION START                    -->
+  <!-- To add a new menu item copy one <a>      -->
+  <!-- line and change data-route, data-icon    -->
+  <!-- and the text.                            -->
+  <!-- ======================================== -->
+  <aside id="sidebar" class="sidebar">
+    <nav>
+      <a class="nav-link" href="#home"          data-route="home"><span class="nav-ico" data-icon="house"></span><span class="label" data-i18n="nav_home">Home</span></a>
+      <a class="nav-link" href="#news"          data-route="news"><span class="nav-ico" data-icon="newspaper"></span><span class="label" data-i18n="nav_news">News</span></a>
+      <a class="nav-link" href="#explore"       data-route="explore"><span class="nav-ico" data-icon="compass"></span><span class="label" data-i18n="nav_explore">Explore</span></a>
+      <a class="nav-link" href="#notifications" data-route="notifications"><span class="nav-ico" data-icon="bell"></span><span class="label" data-i18n="nav_notifications">Notifications</span></a>
+      <a class="nav-link" href="#saved"         data-route="saved"><span class="nav-ico" data-icon="bookmark"></span><span class="label" data-i18n="nav_saved">Saved News</span></a>
+      <a class="nav-link" href="#history"       data-route="history"><span class="nav-ico" data-icon="history"></span><span class="label" data-i18n="nav_history">History</span></a>
+      <a class="nav-link" href="#profile"       data-route="profile"><span class="nav-ico" data-icon="user"></span><span class="label" data-i18n="nav_profile">Profile</span></a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+  <!-- SIDEBAR SECTION END -->
+
+  <!-- ======================================== -->
+  <!-- MAIN CONTENT AREA START                  -->
+  <!-- script.js fills #view with each page.    -->
+  <!-- ======================================== -->
+  <main id="app">
+    <div id="view"></div>
+    <footer class="footer">NewsBee &copy; 2026 &middot; A beginner-friendly news reading project</footer>
+  </main>
+  <!-- MAIN CONTENT AREA END -->
+
+  <!-- Small popup message (toast) -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

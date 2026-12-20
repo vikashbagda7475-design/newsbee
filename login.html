@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  NEWSBEE - LOGIN / SIGNUP PAGE
+  File path: NewsBee/login/login.html
+  Contains 3 forms: Login, Signup and Forgot Password.
+  Only one form is visible at a time (login.js switches them).
+  Styling: login.css   Logic: login.js
+  ============================================================
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsBee - Login</title>
+  <!-- FONTS START (modified): Inter + Merriweather, falls back to system fonts offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <!-- FONTS END -->
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <!-- ======================================== -->
+  <!-- LOGIN BOX START                          -->
+  <!-- ======================================== -->
+  <div class="auth-box">
+    <div class="auth-brand">
+      <img src="../images/logo.png" alt="" class="auth-logo" id="authLogo">
+      <h1>News<b>Bee</b></h1>
+      <p>Read the news that matters to you</p>
+    </div>
+
+    <!-- Tabs: switch between Login and Signup -->
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabLogin">Login</button>
+      <button type="button" class="tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <!-- Messages (errors / success) appear here -->
+    <div id="formMessage" class="message hidden" role="alert"></div>
+
+    <!-- ===== LOGIN FORM START ===== -->
+    <form id="loginForm" class="form" novalidate>
+      <label>Email
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password
+        <div class="password-row">
+          <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required>
+          <button type="button" class="eye" data-target="loginPassword" aria-label="Show or hide password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg></button>
+        </div>
+      </label>
+      <div class="row-between">
+        <label class="check"><input type="checkbox" id="rememberMe"> Remember me</label>
+        <a href="#" id="goForgot">Forgot password?</a>
+      </div>
+      <button type="submit" class="submit">Login</button>
+    </form>
+    <!-- ===== LOGIN FORM END ===== -->
+
+    <!-- ===== SIGNUP FORM START ===== -->
+    <form id="signupForm" class="form hidden" novalidate>
+      <label>User Name
+        <input type="text" id="signupName" placeholder="Your name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password (min 6 characters)
+        <div class="password-row">
+          <input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" required>
+          <button type="button" class="eye" data-target="signupPassword" aria-label="Show or hide password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg></button>
+        </div>
+      </label>
+      <label>Confirm Password
+        <div class="password-row">
+          <input type="password" id="signupConfirm" placeholder="Type the password again" autocomplete="new-password" required>
+          <button type="button" class="eye" data-target="signupConfirm" aria-label="Show or hide password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg></button>
+        </div>
+      </label>
+      <fieldset>
+        <legend>Choose your news interests (select at least 2)</legend>
+        <!-- login.js fills this box with the category chips -->
+        <div id="interestBox" class="interest-box"></div>
+      </fieldset>
+      <button type="submit" class="submit">Create Account</button>
+    </form>
+    <!-- ===== SIGNUP FORM END ===== -->
+
+    <!-- ===== FORGOT PASSWORD FORM START ===== -->
+    <form id="forgotForm" class="form hidden" novalidate>
+      <p class="note">
+        <b>Important:</b> real password recovery needs a backend server that
+        sends a secure reset link to your email. This frontend-only version
+        cannot do that. For learning, you can set a new password below
+        for an account that exists in <i>this browser</i>.
+      </p>
+      <label>Email
+        <input type="email" id="forgotEmail" placeholder="you@example.com" required>
+      </label>
+      <label>New Password (min 6 characters)
+        <div class="password-row">
+          <input type="password" id="forgotPassword" placeholder="New password" autocomplete="new-password" required>
+          <button type="button" class="eye" data-target="forgotPassword" aria-label="Show or hide password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg></button>
+        </div>
+      </label>
+      <button type="submit" class="submit">Set New Password (demo)</button>
+      <a href="#" id="backToLogin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg> Back to Login</a>
+    </form>
+    <!-- ===== FORGOT PASSWORD FORM END ===== -->
+
+    <p class="note small">
+      Demo only: accounts are stored in this browser's localStorage and are
+      <b>not secure</b>. Real login security needs a backend server.
+    </p>
+  </div>
+  <!-- LOGIN BOX END -->
+
+  <script src="login.js"></script>
+</body>
+</html>
